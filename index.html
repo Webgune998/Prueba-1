@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anprovilla</title>
+<meta name="claude:search" content="Web de hábitos con racha diaria, tienda de recompensas y un pueblo que crece con la constancia. Diseño oscuro y elegante tipo página de producto, con fotos animadas a pantalla completa, un fondo animado y un menú a pantalla completa. Parecida a una app de seguimiento de hábitos.">
+<meta name="description" content="Anprovilla: hábitos, racha y un pueblo que crece con tu constancia.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/pueblo.css">
+</head>
+<body data-route="home">
+<a class="skip" href="#main">Saltar al contenido</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<!-- Carga -->
+<div id="loader" aria-hidden="true"><img src="img/logo.png" alt=""><i id="lbar"></i></div>
+
+<!-- Barra superior -->
+<header class="top">
+  <a class="brand" href="#" aria-label="Anprovilla, portada"><img src="img/logo.png" alt="Anprovilla"></a>
+  <nav class="links" aria-label="Apartados" id="links"></nav>
+  <div class="tright">
+    <a class="pts" href="#tienda" title="Tus puntos"><b id="tpoints">0</b> puntos</a>
+    <button class="tlink" data-account>Entrar</button>
+    <button class="tmenu" id="mbtn" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr">Menú</span></button>
+  </div>
+</header>
+
+<!-- Menú a pantalla completa -->
+<nav id="menu" hidden aria-label="Menú">
+  <div class="mbg" aria-hidden="true"><img data-for="" src="img/hero.jpg" alt=""><img data-for="hoy" src="img/hoy.jpg" alt=""><img data-for="habitos" src="img/habitos.jpg" alt=""><img data-for="racha" src="img/racha.jpg" alt=""><img data-for="pueblo" src="img/pueblo.jpg" alt=""><img data-for="tienda" src="img/tienda.jpg" alt=""></div>
+  <ul id="mlist"></ul>
+  <div class="mfoot"><span id="muser"></span><span id="cst" hidden></span></div>
+</nav>
+
+<main id="main">
+
+  <!-- PORTADA -->
+  <section class="page" id="s-home" data-page="home">
+    <div class="hero-stage" id="hstage">
+      <div class="hero-sticky">
+        <figure class="hero-photo" id="hphoto"><img src="img/hero.jpg" alt="Una persona camina por un sendero de montaña al amanecer"><canvas class="ov" data-fx="mist"></canvas></figure>
+        <div class="hero-copy" id="hcopy">
+          <h1 class="logo-big"><img src="img/logo.png" alt="Anprovilla"></h1>
+          <p class="tag">La constancia se construye día a día.</p>
+          <div class="hstat" id="hstat"></div>
+          <div class="cta"><button class="btn accent" id="hcheck"></button><a class="btn glass" href="#habitos">Mis hábitos</a></div>
+        </div>
+        <p class="scrollhint" aria-hidden="true">Desliza</p>
+      </div>
+    </div>
+
+    <article class="story">
+      <div class="story-text" data-reveal>
+        <p class="eyebrow">Hoy</p>
+        <h2>Empieza el día con calma.</h2>
+        <p class="lead" id="shoy"></p>
+        <a class="more" href="#hoy">Ver mi día</a>
+      </div>
+      <figure class="photo" data-photo data-fx="steam" data-x=".295" data-y=".54"><img src="img/hoy.jpg" alt="Una taza de café humeante sobre una mesa de madera junto a la ventana" loading="lazy"><canvas class="ov"></canvas></figure>
+    </article>
+
+    <article class="story flip">
+      <div class="story-text" data-reveal>
+        <p class="eyebrow">Hábitos</p>
+        <h2>Todo empieza con un gesto.</h2>
+        <p class="lead" id="shab"></p>
+        <a class="more" href="#habitos">Ir a mis hábitos</a>
+      </div>
+      <figure class="photo" data-photo data-fx="video"><img src="img/habitos.jpg" alt="Una chica se ata la zapatilla antes de salir a correr" loading="lazy"><video muted playsinline preload="none" data-src="img/habitos.mp4|https://cdn.creativeclaw.co/u/1085db37/videos/6344dc99-e7ff-4390-b064-2a458d000e2b.mp4"></video></figure>
+    </article>
+
+    <article class="story wide">
+      <figure class="photo tall" data-photo data-fx="flame" data-x=".302" data-y=".40"><img src="img/racha.jpg" alt="La llama de una vela en la oscuridad" loading="lazy"><canvas class="ov"></canvas>
+        <figcaption class="over" data-reveal><p class="eyebrow">Racha</p><h2><span id="snum">0</span> <span id="sdias">días</span></h2><p class="lead">No dejes que se apague.</p><a class="more" href="#racha">Ver mi racha</a></figcaption>
+      </figure>
+    </article>
+
+    <article class="story wide">
+      <figure class="photo tall" data-photo data-fx="lights"><img src="img/pueblo.jpg" alt="Un pueblo blanco de noche con las luces encendidas" loading="lazy"><canvas class="ov"></canvas>
+        <figcaption class="over low" data-reveal><p class="eyebrow">Pueblo</p><h2>Cada día llega un vecino.</h2><p class="lead" id="spb"></p><a class="more" href="#pueblo">Ir al pueblo</a></figcaption>
+      </figure>
+    </article>
+
+    <article class="story">
+      <div class="story-text" data-reveal>
+        <p class="eyebrow">Tienda</p>
+        <h2>Te lo has ganado.</h2>
+        <p class="lead" id="stie"></p>
+        <a class="more" href="#tienda">Abrir la tienda</a>
+      </div>
+      <figure class="photo" data-photo data-fx="sweep"><img src="img/tienda.jpg" alt="Un regalo envuelto en papel kraft junto a un dulce" loading="lazy"><canvas class="ov"></canvas></figure>
+    </article>
+
+    <footer class="foot"><img src="img/logo.png" alt="Anprovilla"><p>Hábitos, racha y un pueblo que crece contigo.</p><button class="more" data-plus="">Anprovilla Plus</button></footer>
+  </section>
+
+  <!-- HOY -->
+  <section class="page" id="s-hoy" data-page="hoy" hidden>
+    <header class="banner"><figure class="photo" data-photo data-fx="steam" data-x=".295" data-y=".54"><img src="img/hoy.jpg" alt=""><canvas class="ov"></canvas></figure><div class="btitle"><p class="eyebrow" id="idate"></p><h1 class="ttl">Hoy</h1><p class="lead" id="igreet"></p></div></header>
+    <div class="wrap">
+      <div class="grid">
+        <article class="tile big" data-reveal>
+          <h2 id="ichead"></h2><p class="muted" id="ictext"></p>
+          <button class="btn accent" id="icheck"></button>
+          <ol class="week" id="iweek" aria-label="Últimos 7 días"></ol>
+        </article>
+        <article class="tile" data-reveal id="ihabt">
+          <div class="ringrow"><div class="ring" id="iring"><b id="ipct">0</b></div><div><h2>Hábitos de hoy</h2><p class="muted" id="ihsub"></p></div></div>
+          <ul class="mini" id="ihab"></ul>
+          <a class="more" href="#habitos">Ir a mis hábitos</a>
+        </article>
+        <article class="tile" data-reveal id="ipb"></article>
+        <article class="tile big why" data-reveal id="iwhy"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HÁBITOS -->
+  <section class="page" id="s-habitos" data-page="habitos" hidden>
+    <header class="banner"><figure class="photo" data-photo data-fx="video"><img src="img/habitos.jpg" alt=""><video muted playsinline preload="none" data-src="img/habitos.mp4|https://cdn.creativeclaw.co/u/1085db37/videos/6344dc99-e7ff-4390-b064-2a458d000e2b.mp4"></video></figure><div class="btitle"><h1 class="ttl">Hábitos</h1><p class="lead" id="hsub"></p></div></header>
+    <div class="wrap">
+      <div class="hbar" data-reveal>
+        <div class="hprog"><b id="hpct">0 de 0</b><span>hechos hoy</span></div>
+        <div class="hseg" id="hseg"></div>
+        <button class="btn" id="hnew" aria-expanded="false" aria-controls="hcomp">Nuevo hábito</button>
+      </div>
+      <form class="tile composer" id="hcomp" hidden autocomplete="off">
+        <label class="field">Nombre del hábito<input type="text" id="hname" maxlength="60" placeholder="Por ejemplo: beber agua" required></label>
+        <fieldset class="field"><legend>¿Cuándo?</legend><div class="seg"><button type="button" data-hf="d" aria-pressed="true">Días concretos</button><button type="button" data-hf="w" aria-pressed="false">Veces por semana</button></div></fieldset>
+        <div class="days" id="hdays" role="group" aria-label="Días de la semana"></div>
+        <label class="field" id="hwrow" hidden>Veces por semana<input type="number" id="hwn" min="1" max="7" value="3"></label>
+        <div class="two"><label class="field">Cantidad al día<input type="number" id="hgoal" min="1" max="100" value="1"></label><label class="field">Unidad (opcional)<input type="text" id="hunit" maxlength="14" placeholder="vasos, páginas…"></label></div>
+        <div class="row"><button class="btn" type="submit" id="hadd">Añadir</button><button class="btn ghost" type="button" id="hcancel">Cancelar</button></div>
+        <div class="ideas"><span class="muted">Ideas rápidas</span><div id="hideas"></div></div>
+      </form>
+      <ul class="hlist" id="hlist"></ul>
+    </div>
+  </section>
+
+  <!-- RACHA -->
+  <section class="page" id="s-racha" data-page="racha" hidden>
+    <header class="banner dark"><figure class="photo" data-photo data-fx="flame" data-x=".302" data-y=".40"><img src="img/racha.jpg" alt=""><canvas class="ov"></canvas></figure>
+      <div class="btitle right"><h1 class="ttl"><span id="rnum">0</span></h1><p class="lead"><span id="rdays">días seguidos</span>. <span id="rsub"></span></p></div></header>
+    <div class="wrap">
+      <div class="grid">
+        <article class="tile" data-reveal><p class="muted">Tu mejor racha</p><p class="kpi"><b id="rbest">0</b> días</p></article>
+        <article class="tile" data-reveal><p class="muted">Protectores de racha</p><p class="kpi"><b id="rfrz">0</b> de 3</p><a class="more" href="#tienda">Conseguir más</a></article>
+        <article class="tile big center" data-reveal><button class="btn accent" id="rcheck"></button></article>
+        <article class="tile big" data-reveal><h2>Tus próximas metas</h2><ol class="goals" id="rgoals"></ol></article>
+        <article class="tile big" data-reveal><div class="row between"><h2>Tus últimos meses</h2><span class="legend"><i></i>Entraste<i class="h"></i>Todo hecho</span></div><div class="heat" id="rheat" role="img"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUEBLO -->
+  <section class="page" id="s-pueblo" data-page="pueblo" hidden>
+    <header class="banner"><figure class="photo" data-photo data-fx="lights"><img src="img/pueblo.jpg" alt=""><canvas class="ov"></canvas></figure><div class="btitle"><h1 class="ttl">Pueblo</h1><p class="lead" id="pbsub"></p></div></header>
+    <div class="wrap">
+      <div class="mstats" id="pbstats"></div>
+      <div class="tile pbev" id="pbev" hidden></div>
+      <div class="pbwrap"><canvas id="pbcv" aria-label="Mapa del pueblo con sus vecinos"></canvas><div class="pbzoom"><button data-pbz="1" aria-label="Acercar">+</button><button data-pbz="-1" aria-label="Alejar">−</button><button data-pbz="0">Ver todo</button></div></div>
+      <p class="muted small">Arrastra para moverte. Usa la rueda o los botones para el zoom. Pasa el ratón por un vecino para ver quién es.</p>
+      <div class="tile" id="pbparty" hidden><h2>Funda tu pueblo</h2><label class="field">Nombre del alcalde<input type="text" id="pbmn" maxlength="24" placeholder="Por ejemplo: Don Paco" autocomplete="off"></label><h3>Elige tu partido</h3><p class="muted">Todos funcionan igual en el juego: solo cambia el color del alcalde y de la bandera.</p><div class="tms" id="pbpl"></div></div>
+      <div id="pbmain" hidden>
+        <div class="tile" id="pbinfo" hidden></div>
+        <h2 class="sub2">Construir</h2>
+        <div class="pbmode" id="pbmode"></div>
+        <div class="chips" id="pbcat"></div>
+        <div class="shop" id="pbshop"></div>
+        <h2 class="sub2">Vecinos</h2>
+        <ul class="list hl" id="pbpeople"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIENDA -->
+  <section class="page" id="s-tienda" data-page="tienda" hidden>
+    <header class="banner"><figure class="photo" data-photo data-fx="sweep"><img src="img/tienda.jpg" alt=""><canvas class="ov"></canvas></figure><div class="btitle"><h1 class="ttl">Tienda</h1><p class="lead" id="tsub"></p></div></header>
+    <div class="wrap">
+      <article class="tile plusband" data-reveal><div><h2>Anprovilla Plus</h2><p class="muted">Hábitos ilimitados, el pueblo entero, el doble de monedas y las notas.</p></div><button class="btn accent" data-plus="">Ver Plus</button></article>
+      <div class="shopgrid" id="shop"></div>
+    </div>
+  </section>
+
+  <!-- EXTENSIONES -->
+  <section class="page" id="s-extensiones" data-page="extensiones" hidden>
+    <div class="wrap top-pad">
+      <h1 class="ttl plain">Extensiones</h1>
+      <p class="lead muted">Activa solo lo que uses. Desactivar algo no borra sus datos.</p>
+      <ul class="xlist" id="xlist"></ul>
+      <article class="tile" data-reveal>
+        <h2>Cuenta y copias de seguridad</h2>
+        <p class="muted" id="xacc"></p>
+        <div class="row wrap"><button class="btn ghost" data-account>Entrar</button><button class="btn ghost" id="xcloud">Recuperar mi última copia de la nube</button><button class="btn ghost" id="xlocal">Recuperar la copia de este dispositivo</button></div>
+        <p class="muted small" id="xbk"></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Accesos rápidos">
+  <a href="#hoy" data-dock="hoy">Hoy</a><a href="#habitos" data-dock="habitos">Hábitos</a><a href="#racha" data-dock="racha">Racha</a><a href="#pueblo" data-dock="pueblo">Pueblo</a><a href="#tienda" data-dock="tienda">Tienda</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="dlg" id="win" role="dialog" aria-modal="true" aria-labelledby="wt" hidden>
+  <div class="panel center"><div class="wg" id="wg">🎁</div><h2 id="wt"></h2><p id="wd" class="muted"></p><button class="btn" data-close data-autofocus>Genial</button></div>
+</div>
+
+<div class="dlg" id="plusw" role="dialog" aria-modal="true" aria-labelledby="plt" hidden>
+  <div class="panel">
+    <h2 id="plt">Anprovilla Plus</h2>
+    <p class="muted" id="plwhy"></p>
+    <ul class="perks">
+      <li><b>Hábitos ilimitados</b>Con la versión gratis tienes 2.</li>
+      <li><b>El pueblo entero</b>Todo el terreno, casas sin límite y todos los edificios.</li>
+      <li><b>El doble de monedas</b>En el pueblo, cada día y por cada hábito.</li>
+      <li><b>Notas</b>Con listas, fijadas y contraseña, cuando lleguen a la nueva web.</li>
+    </ul>
+    <div class="prices" id="plprices"></div>
+    <button class="btn accent wide" id="plbuy">Pagar con PayPal</button>
+    <p class="note" id="plmsg" role="status" hidden></p>
+    <button class="btn ghost wide" data-close data-autofocus>Ahora no</button>
+    <p class="muted small" id="plcode"></p>
+  </div>
+</div>
+
+<div class="dlg" id="auth" role="dialog" aria-modal="true" aria-labelledby="at" hidden>
+  <div class="panel">
+    <h2 id="at">Tu cuenta</h2>
+    <p class="muted">Con una cuenta tus datos se guardan en la nube y los ves en el móvil, el PC o donde quieras.</p>
+    <div class="seg"><button type="button" data-amode="in" aria-pressed="true">Entrar</button><button type="button" data-amode="up" aria-pressed="false">Crear cuenta</button></div>
+    <label class="field">Correo<input type="email" id="aem" autocomplete="email" data-autofocus></label>
+    <label class="field">Contraseña<input type="password" id="apw" autocomplete="current-password"></label>
+    <p class="err" id="aerr" role="alert"></p>
+    <button class="btn accent wide" id="ago">Entrar</button>
+    <button class="btn ghost wide" id="agg">Entrar con Google</button>
+    <button class="btn ghost wide" data-close>Cancelar</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script src="js/core/util.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/rules.js"></script>
+<script src="js/ui/ui.js"></script>
+<script src="js/fx/motion.js"></script>
+<script src="js/fx/background.js"></script>
+<script src="js/fx/photos.js"></script>
+<script src="js/app/app.js"></script>
+<script src="js/core/cloud.js"></script>
+<script src="js/features/home.js"></script>
+<script src="js/features/hoy.js"></script>
+<script src="js/features/habitos.js"></script>
+<script src="js/features/racha.js"></script>
+<script src="js/features/tienda.js"></script>
+<script src="js/features/extensiones.js"></script>
+<script src="js/features/pueblo-data.js"></script>
+<script src="js/features/pueblo-engine.js"></script>
+<script src="js/features/pueblo.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
