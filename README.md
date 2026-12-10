@@ -8,10 +8,6 @@ Sube **todo el contenido de esta carpeta** a la raíz del repositorio: `index.ht
 
 Los datos de los usuarios no cambian: la web usa las mismas claves del navegador y las mismas rutas de Firebase (`users`, `bk`, `premium`, `retos`).
 
-## El vídeo de la zapatilla
-
-La web lo carga desde Creative Claw. Si quieres que no dependa de nadie, descárgalo, guárdalo como `img/habitos.mp4` y súbelo con lo demás: la web usará primero el tuyo.
-
 ## Estructura
 
 ```
@@ -29,7 +25,7 @@ js/
   ui/ui.js              Avisos, ventanas, celebración, Plus (PayPal) y cuenta
   fx/
     background.js       Fondo animado en WebGL
-    photos.js           Efectos de las fotos: niebla, vapor, llama, luces, reflejo y vídeo
+    photos.js           Efectos de las fotos: niebla, vapor, llama, luces y reflejo
     motion.js           Títulos letra a letra, aparición al hacer scroll y scroll suave
   app/app.js            Navegación y transiciones
   features/             Un archivo por apartado
